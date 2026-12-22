@@ -1,5 +1,10 @@
 const startScreen = document.querySelector(".start-screen");
 const gameScreen = document.querySelector(".game-screen");
+const gameoverScreen = document.querySelector(".gameover-screen");
+
+const finalScore = document.querySelector("#final-score");
+const playAgainBtn = document.querySelector("#play-again-btn");
+
 const clickToPlayBtn = document.querySelector("#click-to-play-btn");
 const questionContainer = document.querySelector(".question-container");
 const playerAnswerInput = document.querySelector("#player-answer");
@@ -9,7 +14,6 @@ const playerLives = document.querySelector("#player-lives");
 let correctAnswer;
 let score = 0;
 let lives = 3;
-let gameOver = false;
 
 getLives();
 
@@ -25,7 +29,7 @@ function getLives() {
 function updateLives() {
   lives--;
   if (lives == 0) {
-    gameOver = true;
+    gameOver();
   }
   getLives();
 }
@@ -35,6 +39,13 @@ clickToPlayBtn.addEventListener("click", () => {
   gameScreen.classList.add("active");
   playerAnswerInput.focus();
   startGame();
+});
+
+playAgainBtn.addEventListener("click", () => {
+  gameoverScreen.classList.remove("active");
+  gameScreen.classList.add("active");
+  playerAnswerInput.focus();
+  resetGame();
 });
 
 document.addEventListener("keypress", (e) => {
@@ -82,4 +93,17 @@ function submitPlayerAnswer() {
 function increaseScore() {
   score += 10;
   playerScore.textContent = score;
+}
+
+function gameOver() {
+  gameScreen.classList.remove("active");
+  gameoverScreen.classList.add("active");
+  finalScore.textContent = score;
+}
+
+function resetGame() {
+  score = 0;
+  playerScore.textContent = score;
+  lives = 3;
+  getLives();
 }
