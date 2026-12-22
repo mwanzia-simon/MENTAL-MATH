@@ -4,7 +4,9 @@ const clickToPlayBtn = document.querySelector("#click-to-play-btn");
 const questionContainer = document.querySelector(".question-container");
 const playerAnswerInput = document.querySelector("#player-answer");
 const submitAnswerBtn = document.querySelector("#submit-answer");
+const playerScore = document.querySelector("#player-score");
 let correctAnswer;
+let score = 0;
 
 clickToPlayBtn.addEventListener("click", () => {
   startScreen.classList.remove("active");
@@ -48,7 +50,13 @@ function submitPlayerAnswer() {
     playerAnswerInput.value = "";
   } else {
     alert("CORRECT!");
+    increaseScore();
     playerAnswerInput.value = "";
     getQuestion();
   }
+}
+
+function increaseScore() {
+  score++;
+  playerScore.textContent = score;
 }
