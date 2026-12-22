@@ -5,8 +5,30 @@ const questionContainer = document.querySelector(".question-container");
 const playerAnswerInput = document.querySelector("#player-answer");
 const submitAnswerBtn = document.querySelector("#submit-answer");
 const playerScore = document.querySelector("#player-score");
+const playerLives = document.querySelector("#player-lives");
 let correctAnswer;
 let score = 0;
+let lives = 3;
+let gameOver = false;
+
+getLives();
+
+function getLives() {
+  let count = 0;
+  playerLives.textContent = "";
+  while (count < lives) {
+    playerLives.textContent += "💗";
+    count++;
+  }
+}
+
+function updateLives() {
+  lives--;
+  if (lives == 0) {
+    gameOver = true;
+  }
+  getLives();
+}
 
 clickToPlayBtn.addEventListener("click", () => {
   startScreen.classList.remove("active");
@@ -47,6 +69,7 @@ function submitPlayerAnswer() {
 
   if (playerAnswer != correctAnswer) {
     alert("WRONG, TRY AGAIN!");
+    updateLives();
     playerAnswerInput.value = "";
   } else {
     alert("CORRECT!");
@@ -57,6 +80,6 @@ function submitPlayerAnswer() {
 }
 
 function increaseScore() {
-  score++;
+  score += 10;
   playerScore.textContent = score;
 }
