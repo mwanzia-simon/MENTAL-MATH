@@ -1,16 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mental Math</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="main-container">
-        <!-- screens -->
-         
+      <!-- screens -->
+      <div class="start-screen">
+        <h1>Mental Math 📐</h1>
+        <button id="click-to-play-btn">Click to play!</button>
+      </div>
+
+      <div class="game-screen">
+        <div class="game-stats">
+          <div class="game-score">
+            <p>SCORE</p>
+            <span id="player-score">0</span>
+          </div>
+          <div class="lives-container">
+            <p>LIVES</p>
+            <span id="player-lives">💗💗💗</span>
+          </div>
+        </div>
+
+        <div class="game-container">
+          <div class="question-container">45 + 78 = ?</div>
+          <input type="number" id="player-answer" autofocus/>
+          <button id="submit-answer">submit</button>
+        </div>
+
+
+      </div>
     </div>
     <script src="main.js"></script>
-</body>
+  </body>
 </html>
