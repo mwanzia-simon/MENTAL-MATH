@@ -79,9 +79,10 @@ function submitPlayerAnswer() {
   }
 
   if (playerAnswer != correctAnswer) {
-    alert("WRONG, TRY AGAIN!");
+    alert("WRONG!");
     updateLives();
     playerAnswerInput.value = "";
+    getQuestion()
   } else {
     alert("CORRECT!");
     increaseScore();
