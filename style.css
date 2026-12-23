@@ -123,9 +123,7 @@ body::-webkit-scrollbar {
   font-size: 40px;
   font-weight: 900;
 }
-.active {
-  display: flex;
-}
+
 .answer-status {
   height: 20%;
   width: 90%;
@@ -140,10 +138,10 @@ body::-webkit-scrollbar {
   padding: 5px;
 }
 
-.answer-status h1{
+.answer-status h1 {
   font-size: 50px;
 }
-.answer-status h3{
+.answer-status h3 {
   font-size: 30px;
   font-weight: 900;
 }
@@ -153,4 +151,8 @@ body::-webkit-scrollbar {
 }
 .incorrect {
   background-color: #e3a594;
+}
+
+.active {
+  display: flex;
 }

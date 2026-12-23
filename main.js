@@ -12,14 +12,14 @@ const submitAnswerBtn = document.querySelector("#submit-answer");
 const playerScore = document.querySelector("#player-score");
 const playerLives = document.querySelector("#player-lives");
 
-const answerStatusDiv = document.querySelector(".answer-status")
-const answerIconDiv = document.querySelector(".answer-icon")
-const answerStatusText = document.querySelector(".answer-status-text")
-
+const answerStatusDiv = document.querySelector(".answer-status");
+const answerIconDiv = document.querySelector(".answer-icon");
+const answerStatusText = document.querySelector(".answer-status-text");
 
 let correctAnswer;
 let score = 0;
 let lives = 3;
+let gameScreenActive = false;
 
 getLives();
 
@@ -55,6 +55,7 @@ playAgainBtn.addEventListener("click", () => {
 });
 
 document.addEventListener("keypress", (e) => {
+  if (!gameScreenActive) return;
   if (e.keyCode == 13) {
     submitPlayerAnswer();
   }
@@ -62,6 +63,7 @@ document.addEventListener("keypress", (e) => {
 
 // function to start game
 function startGame() {
+  gameScreenActive = true;
   getQuestion();
   //handle submitting user answer
   submitAnswerBtn.onclick = () => {
@@ -85,12 +87,12 @@ function submitPlayerAnswer() {
   }
 
   if (playerAnswer != correctAnswer) {
-    alert("WRONG!");
     updateLives();
+    showAnswerStatus(false);
     playerAnswerInput.value = "";
-    getQuestion()
+    getQuestion();
   } else {
-    alert("CORRECT!");
+    showAnswerStatus(true);
     increaseScore();
     playerAnswerInput.value = "";
     getQuestion();
@@ -103,6 +105,7 @@ function increaseScore() {
 }
 
 function gameOver() {
+  gameScreenActive = false;
   gameScreen.classList.remove("active");
   gameoverScreen.classList.add("active");
   finalScore.textContent = score;
@@ -113,4 +116,25 @@ function resetGame() {
   playerScore.textContent = score;
   lives = 3;
   getLives();
+  gameScreenActive = true;
+}
+
+function showAnswerStatus(correct) {
+  if (lives == 0) return;
+  let icon = correct ? "✅" : "❌";
+  let statusClass = correct ? "correct" : "incorrect";
+  let statusText = correct ? "CORRECT" : "INCORRECT";
+
+  console.log({ icon, statusClass, statusText });
+
+  answerStatusDiv.classList.add("active");
+  answerStatusDiv.classList.add(statusClass);
+
+  answerIconDiv.textContent = icon;
+  answerStatusText.textContent = statusText;
+
+  setTimeout(() => {
+    answerStatusDiv.classList.remove("active");
+    answerStatusDiv.classList.remove(statusClass);
+  }, 700);
 }
