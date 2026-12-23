@@ -15,11 +15,14 @@ const playerLives = document.querySelector("#player-lives");
 const answerStatusDiv = document.querySelector(".answer-status");
 const answerIconDiv = document.querySelector(".answer-icon");
 const answerStatusText = document.querySelector(".answer-status-text");
+const timer = document.querySelector("#timer");
 
 let correctAnswer;
 let score = 0;
 let lives = 3;
 let gameScreenActive = false;
+let timerId;
+let timerCounter = 10;
 
 getLives();
 
@@ -65,6 +68,7 @@ document.addEventListener("keypress", (e) => {
 function startGame() {
   gameScreenActive = true;
   getQuestion();
+  // startTimer();
   //handle submitting user answer
   submitAnswerBtn.onclick = () => {
     submitPlayerAnswer();
@@ -137,4 +141,15 @@ function showAnswerStatus(correct) {
     answerStatusDiv.classList.remove("active");
     answerStatusDiv.classList.remove(statusClass);
   }, 700);
+}
+
+function startTimer() {
+  timerId = setInterval(() => {
+    timerCounter--;
+    timer.textContent = timerCounter;
+    if (timerCounter == 0) {
+      timerCounter = 10;
+      getQuestion();
+    }
+  }, 1000);
 }
