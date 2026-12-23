@@ -11,6 +11,12 @@ const playerAnswerInput = document.querySelector("#player-answer");
 const submitAnswerBtn = document.querySelector("#submit-answer");
 const playerScore = document.querySelector("#player-score");
 const playerLives = document.querySelector("#player-lives");
+
+const answerStatusDiv = document.querySelector(".answer-status")
+const answerIconDiv = document.querySelector(".answer-icon")
+const answerStatusText = document.querySelector(".answer-status-text")
+
+
 let correctAnswer;
 let score = 0;
 let lives = 3;
