@@ -68,7 +68,7 @@ document.addEventListener("keypress", (e) => {
 function startGame() {
   gameScreenActive = true;
   getQuestion();
-  // startTimer();
+  startTimer();
   //handle submitting user answer
   submitAnswerBtn.onclick = () => {
     submitPlayerAnswer();
@@ -95,11 +95,13 @@ function submitPlayerAnswer() {
     showAnswerStatus(false);
     playerAnswerInput.value = "";
     getQuestion();
+    resetCounter();
   } else {
     showAnswerStatus(true);
     increaseScore();
     playerAnswerInput.value = "";
     getQuestion();
+    resetCounter();
   }
 }
 
@@ -109,6 +111,7 @@ function increaseScore() {
 }
 
 function gameOver() {
+  clearInterval(timerId);
   gameScreenActive = false;
   gameScreen.classList.remove("active");
   gameoverScreen.classList.add("active");
@@ -117,10 +120,12 @@ function gameOver() {
 
 function resetGame() {
   score = 0;
+  timerCounter = 10;
   playerScore.textContent = score;
   lives = 3;
   getLives();
   gameScreenActive = true;
+  startTimer();
 }
 
 function showAnswerStatus(correct) {
@@ -150,6 +155,13 @@ function startTimer() {
     if (timerCounter == 0) {
       timerCounter = 10;
       getQuestion();
+      playerAnswerInput.value = "";
     }
   }, 1000);
+}
+
+function resetCounter() {
+  timerCounter = 10;
+  clearInterval(timerId);
+  startTimer();
 }
