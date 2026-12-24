@@ -22,7 +22,8 @@ let score = 0;
 let lives = 3;
 let gameScreenActive = false;
 let timerId;
-let timerCounter = 10;
+const PLAYER_TIME_LIMIT = 10
+let timerCounter = PLAYER_TIME_LIMIT;
 
 getLives();
 
@@ -120,12 +121,11 @@ function gameOver() {
 
 function resetGame() {
   score = 0;
-  timerCounter = 10;
+  timerCounter = PLAYER_TIME_LIMIT;
   playerScore.textContent = score;
   lives = 3;
   getLives();
   gameScreenActive = true;
-  startTimer();
 }
 
 function showAnswerStatus(correct) {
@@ -153,7 +153,7 @@ function startTimer() {
     timerCounter--;
     timer.textContent = timerCounter;
     if (timerCounter == 0) {
-      timerCounter = 10;
+      timerCounter = PLAYER_TIME_LIMIT;
       getQuestion();
       playerAnswerInput.value = "";
     }
@@ -161,7 +161,7 @@ function startTimer() {
 }
 
 function resetCounter() {
-  timerCounter = 10;
+  timerCounter = PLAYER_TIME_LIMIT;
   clearInterval(timerId);
   startTimer();
 }
