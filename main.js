@@ -17,15 +17,15 @@ const answerIconDiv = document.querySelector(".answer-icon");
 const answerStatusText = document.querySelector(".answer-status-text");
 const timer = document.querySelector("#timer");
 
-const clickSound = new Audio("./Assets/audio/click.wav")
-const gameoverSound = new Audio("./Assets/audio/gameover.wav")
+const clickSound = new Audio("./Assets/audio/click.wav");
+const gameoverSound = new Audio("./Assets/audio/gameover.wav");
 
 let correctAnswer;
 let score = 0;
 let lives = 3;
 let gameScreenActive = false;
 let timerId;
-const PLAYER_TIME_LIMIT = 10
+const PLAYER_TIME_LIMIT = 10;
 let timerCounter = PLAYER_TIME_LIMIT;
 
 getLives();
@@ -48,6 +48,7 @@ function updateLives() {
 }
 
 clickToPlayBtn.addEventListener("click", () => {
+  clickSound.play();
   startScreen.classList.remove("active");
   gameScreen.classList.add("active");
   playerAnswerInput.focus();
@@ -55,6 +56,7 @@ clickToPlayBtn.addEventListener("click", () => {
 });
 
 playAgainBtn.addEventListener("click", () => {
+  clickSound.play();
   gameoverScreen.classList.remove("active");
   gameScreen.classList.add("active");
   playerAnswerInput.focus();
@@ -88,6 +90,7 @@ function getQuestion() {
 }
 
 function submitPlayerAnswer() {
+  clickSound.play();
   let playerAnswer = playerAnswerInput.value.trim();
   if (!playerAnswer) {
     alert("Please enter an answer!");
@@ -115,6 +118,7 @@ function increaseScore() {
 }
 
 function gameOver() {
+  gameoverSound.play();
   clearInterval(timerId);
   gameScreenActive = false;
   gameScreen.classList.remove("active");
