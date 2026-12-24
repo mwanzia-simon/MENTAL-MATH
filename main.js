@@ -92,6 +92,7 @@ function submitPlayerAnswer() {
   let playerAnswer = playerAnswerInput.value.trim();
   if (!playerAnswer) {
     alert("Please enter an answer!");
+    playerAnswerInput.focus()
     return;
   }
 
