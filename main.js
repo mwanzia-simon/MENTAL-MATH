@@ -70,12 +70,10 @@ document.addEventListener("keypress", (e) => {
   }
 });
 
-// function to start game
 function startGame() {
   gameScreenActive = true;
   getQuestion();
   startTimer();
-  //handle submitting user answer
   submitAnswerBtn.onclick = () => {
     submitPlayerAnswer();
   };
