@@ -17,6 +17,9 @@ const answerIconDiv = document.querySelector(".answer-icon");
 const answerStatusText = document.querySelector(".answer-status-text");
 const timer = document.querySelector("#timer");
 
+const clickSound = new Audio("./Assets/audio/click.wav")
+const gameoverSound = new Audio("./Assets/audio/gameover.wav")
+
 let correctAnswer;
 let score = 0;
 let lives = 3;
