@@ -25,7 +25,7 @@ let score = 0;
 let lives = 3;
 let gameScreenActive = false;
 let timerId;
-const PLAYER_TIME_LIMIT = 10;
+const PLAYER_TIME_LIMIT = 15;
 let timerCounter = PLAYER_TIME_LIMIT;
 
 getLives();
