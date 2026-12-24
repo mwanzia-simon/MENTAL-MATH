@@ -9,13 +9,36 @@
   <body>
     <div class="main-container">
       <div class="answer-status">
-          <h1 class="answer-icon"></h1>
-          <h3 class="answer-status-text"></h3>
+        <h1 class="answer-icon"></h1>
+        <h3 class="answer-status-text"></h3>
       </div>
 
       <!-- screens -->
       <div class="start-screen active">
         <h1>Mental Math 📐</h1>
+        <div class="difficulty-container">
+          <p>Select your difficult level</p>
+          <div class="levels">
+            <div class="level">
+              <input
+                type="radio"
+                class="lvl"
+                name="level"
+                id="easy-level"
+                checked
+              />
+              <label for="easy-level">Easy</label>
+            </div>
+            <div class="level">
+              <input type="radio" class="lvl" name="level" id="medium-level" />
+              <label for="medium-level">Medium</label>
+            </div>
+            <div class="level">
+              <input type="radio" class="lvl" name="level" id="hard-level" />
+              <label for="hard-level">Hard</label>
+            </div>
+          </div>
+        </div>
         <button id="click-to-play-btn">Click to play 👆!</button>
       </div>
 

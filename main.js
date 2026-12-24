@@ -80,8 +80,8 @@ function startGame() {
 }
 
 function getQuestion() {
-  let a = Math.floor(Math.random() * 100);
-  let b = Math.floor(Math.random() * 100);
+  let a = Math.floor(Math.random() * 10);
+  let b = Math.floor(Math.random() * 10);
   let answer = a + b;
   correctAnswer = answer;
   questionContainer.textContent = `${a} + ${b} = ?`;
