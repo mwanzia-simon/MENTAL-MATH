@@ -34,11 +34,30 @@ body::-webkit-scrollbar {
   font-family: monospace;
   color: #262626;
 }
+
+.start-screen .difficulty-container .levels {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.start-screen .difficulty-container .levels .level {
+  margin-top: 15px;
+  padding: 5px;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  color: #262626;
+  cursor: pointer;
+}
+
 .start-screen button,
 .game-container button,
 .gameover-screen button {
   padding: 10px 20px;
-  border: 2px solid #262626;
+  border: 1px solid #262626;
   outline: none;
   font-size: 20px;
   border-radius: 10px;
@@ -91,7 +110,7 @@ body::-webkit-scrollbar {
   color: #262626;
 }
 .game-container input {
-  border: 2px solid #262626;
+  border: 1px solid #262626;
   outline: none;
   width: 60%;
   height: 40px;
@@ -173,5 +192,5 @@ body::-webkit-scrollbar {
   position: absolute;
   left: 60px;
   top: 100px;
-  border: 2px solid #262626;
+  border: 1px solid #262626;
 }
