@@ -2,6 +2,10 @@
 
 Mental Math is a lightweight browser game that helps players practise quick addition. Choose a difficulty, solve as many questions as possible, and try to reach a high score before you run out of lives.
 
+## Live Demo
+
+Play the game online at [mental-math-game.onrender.com](https://mental-math-game.onrender.com/).
+
 ## Features
 
 - Three difficulty levels with different number ranges
